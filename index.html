@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cassino Demo — projeto de brincadeira sem dinheiro real. Slot Machine, Roleta e Dados com moedas fictícias.">
+  <title>🎰 Cassino Demo — Brincadeira</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Menu principal">
+    <span class="navbar-logo">🎰 Cassino Demo</span>
+    <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#jogos">Jogos</a></li>
+      <li><a href="#regras">Regras</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ============ HOME ============ -->
+    <section id="home" class="hero">
+      <h1 class="hero-title">Cassino Demo</h1>
+      <p class="hero-subtitle">Diversão garantida com moedas fictícias — teste sua sorte nos nossos 3 minijogos!</p>
+      <p class="hero-disclaimer">⚠️ Projeto de brincadeira — sem dinheiro real.</p>
+
+      <div class="game-cards">
+        <div class="game-card">
+          <span class="game-card-icon">🎰</span>
+          <h3>Slot Machine</h3>
+          <p>Gire os rolos e combine os símbolos para multiplicar suas moedas!</p>
+          <a href="#slot" class="btn btn-primary">Jogar</a>
+        </div>
+        <div class="game-card">
+          <span class="game-card-icon">🎡</span>
+          <h3>Roleta</h3>
+          <p>Aposte na cor e veja a roda girar — verde paga x10!</p>
+          <a href="#roleta" class="btn btn-primary">Jogar</a>
+        </div>
+        <div class="game-card">
+          <span class="game-card-icon">🎲</span>
+          <h3>Dados</h3>
+          <p>Role os dados e adivinhe se a soma será maior, menor ou igual a 7!</p>
+          <a href="#dados" class="btn btn-primary">Jogar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOGOS ============ -->
+    <section id="jogos">
+
+      <!-- SLOT MACHINE -->
+      <div id="slot" class="game-section">
+        <h2 class="section-title">🎰 Slot Machine</h2>
+        <hr class="section-divider">
+
+        <div class="slot-container">
+          <div class="slot-reels">
+            <div class="slot-reel" id="reel1">🍒</div>
+            <div class="slot-reel" id="reel2">⭐</div>
+            <div class="slot-reel" id="reel3">💎</div>
+          </div>
+
+          <div class="slot-bets">
+            <button class="btn btn-primary btn-sm" onclick="spinSlot(10)" id="btnSlot10">Apostar 10</button>
+            <button class="btn btn-primary btn-sm" onclick="spinSlot(50)" id="btnSlot50">Apostar 50</button>
+            <button class="btn btn-primary btn-sm" onclick="spinSlot(100)" id="btnSlot100">Apostar 100</button>
+          </div>
+
+          <div class="slot-result" id="slotResult"></div>
+
+          <div class="slot-prizes">
+            <h4>🏆 Tabela de Prêmios</h4>
+            <ul>
+              <li><span>3 iguais</span> <span>x5</span></li>
+              <li><span>7️⃣ 7️⃣ 7️⃣</span> <span>x10</span></li>
+              <li><span>2 iguais</span> <span>x2</span></li>
+              <li><span>💎 💎 💎</span> <span>x8</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLETA -->
+      <div id="roleta" class="game-section">
+        <h2 class="section-title">🎡 Roleta</h2>
+        <hr class="section-divider">
+
+        <div class="roulette-container">
+          <div class="roulette-wheel-wrapper">
+            <div class="roulette-marker"></div>
+            <svg class="roulette-wheel" id="rouletteWheel" viewBox="0 0 300 300">
+              <!-- Setores desenhados via JS -->
+            </svg>
+          </div>
+
+          <div class="roulette-bets">
+            <div class="roulette-bet-amount">
+              <label for="rouletteBetInput">Aposta:</label>
+              <input type="number" id="rouletteBetInput" value="50" min="10" max="1000" step="10">
+            </div>
+            <div class="roulette-colors">
+              <button class="btn btn-red" onclick="girarRoleta('vermelho')" id="btnRouletteRed">🔴 Vermelho (x2)</button>
+              <button class="btn btn-black" onclick="girarRoleta('preto')" id="btnRouletteBlack">⚫ Preto (x2)</button>
+              <button class="btn btn-green" onclick="girarRoleta('verde')" id="btnRouletteGreen">🟢 Verde (x10)</button>
+            </div>
+          </div>
+
+          <div class="roulette-result" id="rouletteResult"></div>
+        </div>
+      </div>
+
+      <!-- DADOS -->
+      <div id="dados" class="game-section">
+        <h2 class="section-title">🎲 Dados</h2>
+        <hr class="section-divider">
+
+        <div class="dice-container">
+          <div class="dice-area">
+            <div class="die" id="die1">⚂</div>
+            <div class="die" id="die2">⚄</div>
+          </div>
+
+          <div class="dice-choices">
+            <button class="btn btn-secondary btn-sm" onclick="selecionarDado('maior')" id="btnMaior">&gt; 7</button>
+            <button class="btn btn-secondary btn-sm" onclick="selecionarDado('menor')" id="btnMenor">&lt; 7</button>
+            <button class="btn btn-secondary btn-sm" onclick="selecionarDado('igual')" id="btnIgual">= 7</button>
+          </div>
+
+          <div class="dice-bet-row">
+            <label for="diceBetInput">Aposta:</label>
+            <input type="number" id="diceBetInput" value="50" min="10" max="1000" step="10">
+            <button class="btn btn-primary btn-sm" onclick="rolarDados()" id="btnRolarDados">Rolar 🎲</button>
+          </div>
+
+          <div class="dice-result" id="diceResult"></div>
+
+          <div class="dice-history">
+            <h4>📋 Últimas Roladas</h4>
+            <ul class="dice-history-list" id="diceHistoryList"></ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ HISTÓRICO GLOBAL ============ -->
+    <section id="historico" class="historico-section">
+      <h2 class="section-title">📊 Histórico de Apostas</h2>
+      <hr class="section-divider">
+      <div class="historico-table-wrapper">
+        <table class="historico-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Jogo</th>
+              <th>Aposta</th>
+              <th>Resultado</th>
+              <th>Ganho</th>
+            </tr>
+          </thead>
+          <tbody id="historicoBody">
+            <tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 1.5rem;">Nenhuma aposta ainda</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ REGRAS ============ -->
+    <section id="regras" class="info-section">
+      <h2 class="section-title">📜 Regras</h2>
+      <hr class="section-divider">
+
+      <h3>🎰 Slot Machine</h3>
+      <ul>
+        <li>Escolha o valor da aposta (10, 50 ou 100 moedas).</li>
+        <li>3 símbolos iguais = aposta × 5</li>
+        <li>7️⃣ 7️⃣ 7️⃣ = aposta × 10 (Jackpot!)</li>
+        <li>💎 💎 💎 = aposta × 8</li>
+        <li>2 símbolos iguais = aposta × 2</li>
+        <li>Nenhuma combinação = perda da aposta.</li>
+      </ul>
+
+      <h3>🎡 Roleta</h3>
+      <ul>
+        <li>Defina o valor e escolha uma cor: Vermelho, Preto ou Verde.</li>
+        <li>Vermelho ou Preto acertado = aposta × 2</li>
+        <li>Verde acertado = aposta × 10 (chance rara!)</li>
+        <li>Errou a cor = perda da aposta.</li>
+      </ul>
+
+      <h3>🎲 Dados</h3>
+      <ul>
+        <li>Selecione sua previsão: soma &gt; 7, &lt; 7 ou = 7.</li>
+        <li>Acertou maior ou menor = aposta × 2</li>
+        <li>Acertou igual a 7 = aposta × 5</li>
+        <li>Errou = perda da aposta.</li>
+      </ul>
+
+      <p style="margin-top: 1rem;"><strong style="color: var(--neon-red);">⚠️ Lembrete:</strong> Todas as moedas são fictícias. Este é um projeto de brincadeira, sem dinheiro real envolvido.</p>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section id="sobre" class="info-section">
+      <h2 class="section-title">ℹ️ Sobre</h2>
+      <hr class="section-divider">
+      <p>O <strong>Cassino Demo</strong> é um projeto educacional e de entretenimento desenvolvido 100% no frontend, sem backend, sem banco de dados e sem nenhuma integração externa. Todos os resultados são gerados por <code>Math.random()</code> diretamente no navegador.</p>
+      <p style="margin-top: 0.75rem;">O saldo utiliza moedas fictícias e pode ser resetado a qualquer momento. Nenhuma informação pessoal é coletada ou armazenada externamente.</p>
+      <p style="margin-top: 0.75rem; color: var(--neon-red); font-weight: 600;">⚠️ Projeto de brincadeira — sem dinheiro real. Não promove ou incentiva apostas reais.</p>
+    </section>
+
+  </main>
+
+  <!-- Painel do Jogador (fixo) -->
+  <aside class="player-panel" role="complementary" aria-label="Painel do jogador">
+    <div class="panel-saldo">
+      <span class="panel-saldo-icon">🪙</span>
+      <span>Saldo:</span>
+      <span class="panel-saldo-valor" id="saldoDisplay">1000</span>
+    </div>
+    <div class="panel-actions">
+      <button class="btn btn-gold btn-sm" id="btnBonus" onclick="ganharBonus()">🎁 Bônus Diário</button>
+      <button class="btn btn-danger btn-sm" onclick="resetarSaldo()">🔄 Resetar</button>
+      <button class="btn-toggle-som" id="btnSom" onclick="toggleSom()" aria-label="Alternar som">🔊</button>
+    </div>
+  </aside>
+
+  <!-- Containers de overlay -->
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="confete-container" id="confeteContainer"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="disclaimer">⚠️ Projeto de brincadeira — sem dinheiro real.</p>
+    <p>Cassino Demo &copy; 2026 — Feito com HTML, CSS e JavaScript puro.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
